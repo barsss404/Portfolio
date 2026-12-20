@@ -1,0 +1,35 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Uploaded and private files (personal)
+/uploads/*
+!/uploads/.gitkeep
+/storage/private/documents/*
+!/storage/private/documents/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/Images/achievements/*
+!/Images/achievements/.gitkeep
+/Images/projects/*
+!/Images/projects/.gitkeep
+
+# Database dumps (may contain personal data); only the starter files stay
+*.sql
+!/database/schema.sql
+!/database/seed.sql
+
+# Local helper, test and deploy files
+/phpcheck.php
+/pushcheck.php
+/foundation-check.php
+/deploy/
+*.bak
+*.zip
+
+# Editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

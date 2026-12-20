@@ -1,0 +1,220 @@
+/* =====================================================================
+   assets/css/theme.css: design tokens + the five themes
+   Colors match the `themes` table seeded in Batch 2.
+   RULE: --accent-2 is DECORATIVE ONLY (rings, glows, gradients). Never text:
+   it fails contrast in Lavender, Ocean and Sand.
+   ===================================================================== */
+
+:root {
+  /* Fonts */
+  --font-display:
+    "Playfair Display", "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-body:
+    "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Fluid type scale */
+  --fs-display: clamp(2.6rem, 1.5rem + 4.8vw, 5.75rem);
+  --fs-h1: clamp(2.2rem, 1.5rem + 3vw, 4rem);
+  --fs-h2: clamp(1.9rem, 1.4rem + 2vw, 3rem);
+  --fs-h3: clamp(1.35rem, 1.15rem + 0.8vw, 1.8rem);
+  --fs-h4: 1.2rem;
+  --fs-lead: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-label: 0.75rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --section-y: clamp(4rem, 3rem + 5vw, 8rem);
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: 2rem;
+  --header-h: 76px;
+  --bento-gap: 1.25rem;
+
+  /* Shape + motion */
+  --radius-sm: 0.5rem;
+  --radius: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 0.35s;
+}
+
+/* ---------- Theme 1: Porcelain Light (default) ---------- */
+:root,
+[data-theme="porcelain-light"] {
+  color-scheme: light;
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --text: #0f1530;
+  --muted: #5b607a;
+  --accent: #4f46e5;
+  --accent-2: #1b2250;
+  --border: #e6e1d6;
+  --on-accent: #ffffff;
+  --ok: #15803d;
+  --danger: #b42318;
+}
+
+/* ---------- Theme 2: Midnight Dark ---------- */
+[data-theme="midnight-dark"] {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #121a2e;
+  --text: #eef2f7;
+  --muted: #9aa6bd;
+  --accent: #5eead4;
+  --accent-2: #a7f3d0;
+  --border: #1f2a44;
+  --on-accent: #0b1120;
+  --ok: #4ade80;
+  --danger: #f87171;
+}
+
+/* ---------- Theme 3: Lavender Dream ---------- */
+[data-theme="lavender-dream"] {
+  color-scheme: light;
+  --bg: #f4f0fb;
+  --surface: #ffffff;
+  --text: #2a1f4d;
+  --muted: #6b5f8f;
+  --accent: #7c3aed;
+  --accent-2: #a78bfa;
+  --border: #e2d9f3;
+  --on-accent: #ffffff;
+  --ok: #15803d;
+  --danger: #b42318;
+}
+
+/* ---------- Theme 4: Ocean Blue ---------- */
+[data-theme="ocean-blue"] {
+  color-scheme: light;
+  --bg: #eaf4fc;
+  --surface: #ffffff;
+  --text: #0a2a4a;
+  --muted: #4b6a88;
+  --accent: #0369a1;
+  --accent-2: #0ea5e9;
+  --border: #cfe3f3;
+  --on-accent: #ffffff;
+  --ok: #15803d;
+  --danger: #b42318;
+}
+
+/* ---------- Theme 5: Warm Sand ---------- */
+[data-theme="warm-sand"] {
+  color-scheme: light;
+  --bg: #f6efe4;
+  --surface: #fffbf5;
+  --text: #3e2f23;
+  --muted: #7a6652;
+  --accent: #8a5a33;
+  --accent-2: #c29a6b;
+  --border: #e5d8c3;
+  --on-accent: #ffffff;
+  --ok: #15803d;
+  --danger: #b42318;
+}
+
+/* ---------- Derived tokens (adapt automatically to every theme) ---------- */
+:root {
+  --border-strong: color-mix(in srgb, var(--text) 22%, transparent);
+  --surface-2: color-mix(in srgb, var(--text) 4%, var(--surface));
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 38%, transparent);
+  --glow: color-mix(in srgb, var(--accent) 40%, transparent);
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--text) 8%, transparent);
+  --shadow-md: 0 14px 34px -14px
+    color-mix(in srgb, var(--text) 28%, transparent);
+  --shadow-lg: 0 30px 70px -28px
+    color-mix(in srgb, var(--text) 38%, transparent);
+}
+
+/* ---------- Theme switcher swatches ---------- */
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.theme-dot {
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  background: linear-gradient(
+    135deg,
+    var(--dot-a, #ccc) 50%,
+    var(--dot-b, #888) 50%
+  );
+  cursor: pointer;
+  transition:
+    transform var(--dur) var(--ease),
+    outline-color var(--dur) var(--ease);
+}
+.theme-dot:hover {
+  transform: scale(1.12);
+}
+.theme-dot.is-active {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-dot[data-theme-set="porcelain-light"] {
+  --dot-a: #faf8f4;
+  --dot-b: #4f46e5;
+}
+.theme-dot[data-theme-set="midnight-dark"] {
+  --dot-a: #0b1120;
+  --dot-b: #5eead4;
+}
+.theme-dot[data-theme-set="lavender-dream"] {
+  --dot-a: #f4f0fb;
+  --dot-b: #7c3aed;
+}
+.theme-dot[data-theme-set="ocean-blue"] {
+  --dot-a: #eaf4fc;
+  --dot-b: #0369a1;
+}
+.theme-dot[data-theme-set="warm-sand"] {
+  --dot-a: #f6efe4;
+  --dot-b: #8a5a33;
+}
+
+/* ---------- Smooth color change while switching themes ---------- */
+html.theme-animating,
+html.theme-animating * {
+  transition:
+    background-color 0.35s var(--ease),
+    color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    fill 0.35s var(--ease) !important;
+}
+
+/* ---------- Reduced motion (accessibility) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,54 @@
+/* =====================================================================
+   assets/css/admin-reviews.css: reviews moderation (Batch 17)
+   Loaded automatically on admin pages (admin-*.css). Reuses the inbox and
+   message-view styles from admin-messages.css.
+   ===================================================================== */
+
+/* ---------- Stars (the public stars live in a stylesheet the admin does not load) ---------- */
+.stars {
+  display: inline-flex;
+  gap: 0.1rem;
+  color: var(--accent);
+}
+.stars .is-off {
+  color: var(--border-strong);
+}
+
+/* ---------- Review status badges ---------- */
+.badge-status--pending {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.badge-status--approved {
+  background: color-mix(in srgb, var(--ok) 16%, var(--surface));
+  color: var(--text);
+}
+.badge-status--rejected {
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface));
+  color: var(--text);
+}
+.badge-status--unverified {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+
+/* ---------- Review view ---------- */
+.rv-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 var(--space-4);
+  font-size: 1.05rem;
+}
+.rv-rating .stars {
+  font-size: 1.25rem;
+}
+.rv-remove {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--border-strong);
+}
+.inbox-row__subject .stars {
+  font-size: 0.95rem;
+}

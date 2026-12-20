@@ -1,0 +1,114 @@
+/* =====================================================================
+   assets/css/admin-content.css: skills + experience admin pages (Batch 19)
+   Loaded automatically on admin pages (admin-*.css).
+   ===================================================================== */
+
+.sk-group {
+  margin-bottom: var(--space-5);
+}
+.sk-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.7rem;
+}
+.sk-group__head h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.sk-name {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 700;
+}
+.sk-name > i {
+  flex: none;
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+.sk-name > span {
+  display: grid;
+  justify-items: start;
+  gap: 0.2rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sk-note {
+  display: block;
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.sk-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* The skills table keeps its first column left-aligned on phones */
+@media (max-width: 767.98px) {
+  .adm-table td[data-label="Skill"],
+  .adm-table td[data-label="Position"] {
+    display: block;
+    text-align: left;
+  }
+  .adm-table td[data-label="Skill"]::before,
+  .adm-table td[data-label="Position"]::before {
+    display: none;
+  }
+}
+
+/* ---------- Skill icons + icon upload (Batch 27) ---------- */
+.skill-icon {
+  --icon-size: 1.5rem;
+  flex: none;
+  line-height: 1;
+}
+i.skill-icon {
+  font-size: var(--icon-size);
+  color: var(--accent);
+}
+img.skill-icon--img {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  max-width: 100%;
+  object-fit: contain;
+}
+.skill-icon--letter {
+  display: inline-grid;
+  place-items: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: 0.4em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: calc(var(--icon-size) * 0.6);
+  font-weight: 800;
+}
+.icon-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.icon-upload__preview {
+  --icon-size: 2.4rem;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.icon-upload__controls {
+  display: grid;
+  gap: 0.4rem;
+  flex: 1 1 14rem;
+  min-width: 0;
+}

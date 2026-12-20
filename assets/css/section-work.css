@@ -1,0 +1,438 @@
+/* =====================================================================
+   assets/css/section-work.css: "See more" text, timeline extras, freelance cards,
+   achievements slider + dialogs, feedback board, projects "view all" (Batches 28-29)
+   Loads after section-story.css, so these rules win.
+   ===================================================================== */
+
+/* ---------- "See more" (only active when JavaScript runs) ---------- */
+.clamp {
+  position: relative;
+}
+.js .clamp:not(.is-open) .clamp__body {
+  max-height: var(--clamp-h, 9.5rem);
+  overflow: hidden;
+}
+.js .clamp.is-clamped:not(.is-open) .clamp__body {
+  -webkit-mask-image: linear-gradient(#000 62%, transparent);
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+.clamp__btn {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.clamp__btn:hover {
+  text-decoration: underline;
+}
+.clamp__btn[hidden] {
+  display: none;
+}
+
+/* ---------- Timeline extras ---------- */
+.tl-item[hidden] {
+  display: none;
+}
+.tl-more,
+.proj-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+.proj-more[hidden],
+.proj-more button[hidden] {
+  display: none;
+}
+.tl-card {
+  min-width: 0;
+}
+.tl-meta {
+  margin-bottom: 0.7rem;
+}
+
+/* ---------- Freelance cards ---------- */
+.free {
+  margin-top: var(--space-7);
+}
+.free__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: var(--space-4);
+}
+.free__head h3 {
+  margin: 0;
+}
+.free__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: var(--bento-gap);
+}
+.free-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+  padding-top: calc(var(--space-5) + 4px);
+  overflow: hidden;
+}
+.free-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+.free-card__icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.9rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.4rem;
+}
+.free-card h4 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.free-card .tl-meta {
+  margin-bottom: 0;
+}
+
+/* ---------- Achievements ---------- */
+.ach-spot {
+  margin-bottom: var(--space-5);
+}
+.ach-spot:last-of-type {
+  margin-bottom: 0;
+}
+
+.acar {
+  margin-top: var(--space-6);
+}
+.acar__bar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+.acar.is-static .acar__bar {
+  display: none;
+}
+.acar__viewport {
+  position: relative;
+}
+.acar:not(.is-static) .acar__viewport {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 3%,
+    #000 97%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 3%,
+    #000 97%,
+    transparent
+  );
+}
+.acar__track {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  padding: 0.5rem 0.25rem 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.acar__track::-webkit-scrollbar {
+  display: none;
+}
+.acar.is-static .acar__track {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.acard {
+  flex: 0 0 min(78vw, 17.5rem);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+.acard:hover,
+.acard:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-md);
+}
+.acard__img {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.acard__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.acard__img--empty i {
+  font-size: 3rem;
+  color: var(--accent);
+}
+.acard__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 1rem 1.1rem 1.1rem;
+}
+.acard__body h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.acard__meta {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.acard__more {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---------- Dialogs (achievement details, all feedback, submit confirmation) ---------- */
+dialog.pf-dialog {
+  width: min(100% - 1.5rem, 52rem);
+  max-width: none;
+  max-height: 90svh;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+dialog.pf-dialog::backdrop {
+  background: rgba(5, 8, 18, 0.72);
+}
+dialog.pf-dialog[open] {
+  animation: dlg-in 0.3s var(--ease);
+}
+.pf-dialog__inner {
+  max-height: 90svh;
+  padding: clamp(1.25rem, 1rem + 2vw, 2.25rem);
+  overflow-y: auto;
+}
+.pf-dialog__close {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 2;
+}
+@keyframes dlg-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.ach-dialog .pf-dialog__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.ach-detail__img {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.ach-detail__img img {
+  display: block;
+  width: 100%;
+}
+.ach-detail__body {
+  min-width: 0;
+}
+.ach-detail__body h3 {
+  font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+  overflow-wrap: anywhere;
+}
+.ach-detail__thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: var(--space-4);
+}
+.ach-detail__thumb {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.ach-dialog .ach__body,
+.ach-detail__body .ach__meta > div {
+  min-width: 0;
+}
+
+.confirm-dialog {
+  width: min(100% - 1.5rem, 26rem);
+  text-align: center;
+}
+.confirm-dialog .pf-dialog__inner {
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+}
+.confirm-dialog__icon {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.6rem;
+}
+.confirm-dialog h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.confirm-dialog p {
+  margin: 0;
+  color: var(--muted);
+}
+.confirm-dialog__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+/* ---------- Feedback board (equal height with the form) ---------- */
+.rev-layout {
+  align-items: stretch;
+}
+.rev-board {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  min-width: 0;
+}
+.rev-board .rev-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+.rev-item {
+  min-width: 0;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.rev-item:last-child {
+  border-bottom: 0;
+}
+.rev-card__mail {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.rev-card__head > div {
+  min-width: 0;
+}
+.rev-all {
+  align-self: flex-start;
+  margin: auto 1.5rem 1.5rem;
+}
+.rev-board .proj-empty {
+  margin: 1.25rem;
+}
+.rev-form-card {
+  position: static;
+}
+.rev-dialog .pf-dialog__inner {
+  display: block;
+}
+.rev-dialog h3 {
+  margin-bottom: var(--space-4);
+}
+.rev-list--dialog .rev-item {
+  padding-inline: 0;
+}
+
+/* ---------- Projects: entrance of newly shown cards ---------- */
+.project-card.is-entering {
+  animation: tile-in 0.5s var(--ease) backwards;
+  animation-delay: calc(var(--n, 0) * 70ms);
+}
+
+@media (max-width: 767.98px) {
+  .ach-dialog .pf-dialog__inner {
+    grid-template-columns: 1fr;
+  }
+  .rev-item {
+    padding: 1rem;
+  }
+  .rev-all {
+    margin: 0.5rem 1rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.pf-dialog[open],
+  .project-card.is-entering {
+    animation: none;
+  }
+}

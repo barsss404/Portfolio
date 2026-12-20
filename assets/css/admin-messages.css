@@ -1,0 +1,330 @@
+/* =====================================================================
+   assets/css/admin-messages.css: inbox list and message view (Batch 16)
+   Loaded automatically on admin pages (admin-*.css).
+   ===================================================================== */
+
+/* ---------- Status badges used by messages ---------- */
+.badge-status--unread {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.badge-status--read {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.badge-status--replied,
+.badge-status--sent {
+  background: color-mix(in srgb, var(--ok) 16%, var(--surface));
+  color: var(--text);
+}
+.badge-status--spam {
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface));
+  color: var(--text);
+}
+
+/* ---------- Inbox list ---------- */
+.inbox-bulk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: var(--space-3);
+}
+.inbox-bulk .input-pf {
+  width: auto;
+  min-width: 14rem;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.88rem;
+}
+.inbox-bulk__count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.inbox-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+.inbox-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.9rem;
+  align-items: center;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  transition: background-color var(--dur) var(--ease);
+}
+.inbox-row:last-child {
+  border-bottom: 0;
+}
+.inbox-row:hover {
+  background: var(--accent-soft);
+}
+.inbox-row.is-unread {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+.inbox-row.is-unread .inbox-row__name,
+.inbox-row.is-unread .inbox-row__subject {
+  font-weight: 800;
+}
+
+.inbox-row__check {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+}
+.inbox-row__check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--accent);
+}
+
+.inbox-row__main {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.inbox-row__main:hover {
+  color: var(--text);
+}
+.inbox-row__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.7rem;
+}
+.inbox-row__email {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.inbox-row__subject {
+  font-size: 0.95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.inbox-row__snippet {
+  overflow: hidden;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inbox-row__side {
+  display: grid;
+  justify-items: end;
+  gap: 0.3rem;
+}
+.inbox-row__date {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.inbox-row__replies {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+/* ---------- Message view ---------- */
+.msg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: var(--space-5);
+  align-items: start;
+}
+.msg-main {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+.msg-aside {
+  display: grid;
+  gap: var(--space-4);
+  position: sticky;
+  top: 5rem;
+  min-width: 0;
+}
+
+.msg-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: var(--space-4);
+}
+.msg-card__who {
+  display: grid;
+  min-width: 0;
+  margin-right: auto;
+  line-height: 1.35;
+}
+.msg-card__who a {
+  overflow-wrap: anywhere;
+  font-size: 0.88rem;
+}
+.msg-card__when {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.msg-card__subject {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+  overflow-wrap: anywhere;
+}
+.msg-card__subject--sm {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.msg-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.msg-body {
+  font-size: 1rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.msg-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.msg-avatar--you {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 1rem;
+}
+
+.msg-card--reply {
+  border-left: 4px solid var(--accent);
+}
+.msg-fail {
+  margin-top: var(--space-4);
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--danger) 10%, var(--surface));
+  font-size: 0.88rem;
+}
+.msg-fail i {
+  color: var(--danger);
+}
+
+.msg-reply textarea {
+  min-height: 12rem;
+}
+.msg-actions {
+  display: grid;
+  gap: 0.5rem;
+}
+.msg-action {
+  margin: 0;
+}
+.msg-actions .btn-pf {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.msg-history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.msg-history li {
+  display: grid;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+.msg-history li:last-child {
+  border-bottom: 0;
+}
+.msg-history a {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.msg-history small {
+  color: var(--muted);
+}
+
+.case-facts {
+  margin: 0;
+}
+.case-facts > div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+.case-facts > div:last-child {
+  border-bottom: 0;
+}
+.case-facts dt {
+  padding-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.case-facts dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1199.98px) {
+  .msg-layout {
+    grid-template-columns: 1fr;
+  }
+  .msg-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .inbox-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .inbox-row__side {
+    grid-column: 2;
+    grid-auto-flow: column;
+    justify-content: start;
+    align-items: center;
+    justify-items: start;
+    gap: 0.6rem;
+  }
+  .inbox-bulk .input-pf {
+    min-width: 0;
+    flex: 1 1 10rem;
+  }
+}

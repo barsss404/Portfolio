@@ -1,0 +1,159 @@
+/* =====================================================================
+   assets/css/admin-settings.css: settings, appearance, activity log (Batch 22)
+   Loaded automatically on admin pages (admin-*.css).
+   ===================================================================== */
+
+.set-layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+.set-list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.set-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.set-list a:hover,
+.set-list a[aria-current="page"] {
+  background: var(--accent-soft);
+}
+.set-list a[aria-current="page"] {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.set-list small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.soc-row {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 0.8fr) minmax(0, 1.4fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+.soc-row .input-pf {
+  padding: 0.55rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.set-follow {
+  margin-bottom: var(--space-5);
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--bento-gap);
+}
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+.theme-card.is-off {
+  opacity: 0.7;
+}
+.theme-preview {
+  display: grid;
+  place-items: center;
+  height: 8rem;
+  border-bottom: 1px solid var(--border);
+}
+.theme-preview__card {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  border-radius: 0.8rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+.theme-preview__dot {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+}
+.theme-card__body {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem 1.1rem;
+}
+.theme-card__body h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.theme-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+}
+.theme-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.act-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+.act-tag i {
+  color: var(--accent);
+}
+.act-tag.is-warn i {
+  color: var(--danger);
+}
+.act-purge {
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 991.98px) {
+  .set-layout {
+    grid-template-columns: 1fr;
+  }
+  .soc-row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .soc-row .btn-pf {
+    justify-self: start;
+  }
+}
+@media (max-width: 767.98px) {
+  .adm-table td[data-label="Details"] {
+    text-align: right;
+  }
+}
+
+.jv-know {
+  max-height: 22rem;
+  margin: var(--space-3) 0 0;
+  padding: 0.9rem;
+  overflow: auto;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

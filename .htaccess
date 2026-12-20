@@ -1,0 +1,60 @@
+# ===== Portfolio root =====
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+# Never serve these file types directly
+<FilesMatch "(^\.|\.(env|sql|md|log|ini|bak|sh|example|lock)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ----- Production only: force HTTPS. Remove the "# " in front of these 4 lines AFTER your SSL certificate works -----
+    # RewriteCond %{HTTPS} !=on
+    # RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    # RewriteCond %{HTTP_HOST} !^localhost
+    # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # 1) Old addresses ending in index.php go to the folder address (GET only)
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s(/[^\s?]*/)index\.php[\s?]
+    RewriteRule ^ %1 [R=301,L]
+
+    # 2) Old addresses ending in .php go to the clean address (GET only, so forms keep working)
+    RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\s(/[^\s?]*)\.php[\s?]
+    RewriteRule ^ %1 [R=301,L]
+
+    # 3) Pretty project pages: /project/my-app opens project.php?slug=my-app
+    RewriteRule ^project/([a-z0-9-]+)/?$ project.php?slug=$1 [L,QSA]
+
+    # 4) A clean address opens the matching .php file
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+?)/?$ $1.php [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    # ----- Production only, once HTTPS works everywhere: remove the "# " on the next line -----
+    # Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# Faster repeat visits (CSS/JS addresses already carry ?v=timestamp, so changes still show up)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+</IfModule>
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>

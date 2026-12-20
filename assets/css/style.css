@@ -1,0 +1,528 @@
+/* =====================================================================
+   assets/css/style.css: base, typography, components, grid
+   Uses the tokens from theme.css. Bootstrap supplies reset + utilities.
+   ===================================================================== */
+
+/* ---------- Bootstrap bridge: make Bootstrap follow our theme ---------- */
+:root,
+[data-bs-theme] {
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text);
+  --bs-body-font-family: var(--font-body);
+  --bs-border-color: var(--border);
+  --bs-heading-color: var(--text);
+  --bs-secondary-color: var(--muted);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  color: var(--text);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2000;
+  padding: 0.7rem 1.1rem;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 1rem;
+  color: var(--bg);
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3,
+h4,
+.h-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 var(--space-4);
+}
+.h-display {
+  font-size: var(--fs-display);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+h1 {
+  font-size: var(--fs-h1);
+}
+h2 {
+  font-size: var(--fs-h2);
+}
+h3 {
+  font-size: var(--fs-h3);
+  line-height: 1.2;
+}
+h4 {
+  font-size: var(--fs-h4);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* The signature look: one italic accent word in the headline */
+h1 em,
+h2 em,
+h3 em,
+.h-display em,
+.accent-italic {
+  font-style: italic;
+  font-weight: inherit;
+  color: var(--accent);
+}
+
+p {
+  margin: 0 0 var(--space-4);
+}
+.lead {
+  font-size: var(--fs-lead);
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 40rem;
+}
+.text-muted-pf {
+  color: var(--muted);
+}
+small,
+.small-pf {
+  font-size: var(--fs-small);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--space-3);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pill::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding-block: var(--section-y);
+}
+.section-alt {
+  background: var(--surface);
+  border-block: 1px solid var(--border);
+}
+.section-head {
+  max-width: 46rem;
+  margin-bottom: var(--space-7);
+}
+.rule {
+  height: 1px;
+  background: var(--border);
+  border: 0;
+  margin: var(--space-6) 0;
+}
+
+/* ---------- Stats (animated counters come later) ---------- */
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6) var(--space-7);
+}
+.stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+}
+.stat-label {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Buttons ---------- */
+.btn-pf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+.btn-pf:hover {
+  transform: translateY(-2px);
+}
+.btn-pf:active {
+  transform: translateY(0);
+}
+
+.btn-pf-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn-pf-primary:hover {
+  color: var(--on-accent);
+  box-shadow: 0 12px 26px -12px
+    color-mix(in srgb, var(--accent) 75%, transparent);
+}
+
+.btn-pf-outline {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn-pf-outline:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.btn-pf-sm {
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+/* ---------- Chips + status ---------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.chip i {
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.status-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ok);
+  animation: pulse-ring 2s var(--ease) infinite;
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* ---------- Cards ---------- */
+.card-pf {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+.card-pf-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--accent-line);
+}
+
+/* ---------- Bento grid ---------- */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--bento-gap);
+}
+.bento > * {
+  grid-column: span 4;
+  min-width: 0;
+}
+.bento > .span-3 {
+  grid-column: span 3;
+}
+.bento > .span-4 {
+  grid-column: span 4;
+}
+.bento > .span-5 {
+  grid-column: span 5;
+}
+.bento > .span-6 {
+  grid-column: span 6;
+}
+.bento > .span-7 {
+  grid-column: span 7;
+}
+.bento > .span-8 {
+  grid-column: span 8;
+}
+.bento > .span-12 {
+  grid-column: span 12;
+}
+.bento > .row-2 {
+  grid-row: span 2;
+}
+
+/* ---------- Forms (contact + review forms use these) ---------- */
+.field-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.input-pf {
+  display: block;
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+.input-pf::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+.input-pf:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+textarea.input-pf {
+  min-height: 9rem;
+  resize: vertical;
+}
+.field-error {
+  margin-top: 0.35rem;
+  font-size: var(--fs-small);
+  color: var(--danger);
+}
+
+/* ---------- Scroll reveal (activated by JS in a later batch) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* =====================================================================
+   Text logo (JMB): gradient fill + thin outline + soft shadow + sheen.
+   One piece of text, so the letter holes stay open. Change the look here only.
+   Used by the website header, the admin sidebar and the sign-in pages.
+   ===================================================================== */
+.logo-text {
+  --lg-top: color-mix(in srgb, var(--accent) 58%, #ffffff);
+  --lg-mid: var(--accent);
+  --lg-bot: color-mix(in srgb, var(--accent) 72%, #0a0620);
+  --lg-edge: color-mix(in srgb, var(--accent) 34%, #070416);
+  display: inline-block;
+  padding: 0.04em 0.1em 0.12em;
+  font-family: "Chewy", "Baloo 2", "Comic Sans MS", cursive;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--accent); /* fallback: plain theme color */
+  filter: drop-shadow(0 0.04em 0 var(--lg-edge))
+    drop-shadow(
+      0 0.1em 0.2em color-mix(in srgb, var(--accent) 42%, transparent)
+    );
+  transition: transform var(--dur, 0.35s) var(--ease, ease);
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .logo-text {
+    color: transparent;
+    background-image:
+      linear-gradient(
+        105deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 60%
+      ),
+      linear-gradient(
+        180deg,
+        var(--lg-top) 0%,
+        var(--lg-mid) 48%,
+        var(--lg-bot) 100%
+      );
+    background-size:
+      260% 100%,
+      100% 100%;
+    background-repeat: no-repeat;
+    background-position:
+      100% 0,
+      0 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: logo-shine 6s ease-in-out infinite;
+  }
+}
+a:hover > .logo-text,
+.brand:hover .logo-text,
+.adm-brand:hover .logo-text {
+  transform: rotate(-3deg) scale(1.05);
+}
+
+@keyframes logo-shine {
+  0%,
+  50% {
+    background-position:
+      100% 0,
+      0 0;
+  }
+  100% {
+    background-position:
+      0% 0,
+      0 0;
+  }
+}
+
+/* Sizes in each place */
+.brand .logo-text {
+  font-size: 2.1rem;
+}
+.adm-brand .logo-text {
+  font-size: 2rem;
+}
+.auth__brand .logo-text {
+  font-size: 2.8rem;
+}
+.auth__logo .logo-text {
+  font-size: 2.2rem;
+}
+@media (max-width: 575.98px) {
+  .brand .logo-text {
+    font-size: 1.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-text {
+    animation: none;
+  }
+}

@@ -1,0 +1,497 @@
+/* =====================================================================
+   assets/css/section-hero.css: hero layout, big photo on the right, wind/blob effect, tech marquee
+   NOTE: --accent-2 is decorative only (shapes), never used for text.
+   (.avail is also used by the Contact section, so it stays here.)
+   ===================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--header-h));
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* ---------- Background: soft colors + dotted pattern ---------- */
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.hero__bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(55% 75% at 82% 45%, var(--accent-soft), transparent 70%),
+    radial-gradient(
+      38% 45% at 6% 8%,
+      color-mix(in srgb, var(--accent-2) 10%, transparent),
+      transparent 70%
+    );
+}
+.hero__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    var(--border-strong) 1px,
+    transparent 1.3px
+  );
+  background-size: 26px 26px;
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(
+    ellipse at 80% 45%,
+    #000,
+    transparent 62%
+  );
+  mask-image: radial-gradient(ellipse at 80% 45%, #000, transparent 62%);
+}
+
+/* ---------- Main area: text on the left, photo anchored to the right ---------- */
+.hero__main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 34rem;
+}
+.hero__grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+.hero__copy {
+  min-width: 0;
+  padding-block: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+}
+
+.avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.45rem 1.05rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.avail.is-away .status-dot,
+.avail.is-away .status-dot::after {
+  background: var(--muted);
+}
+
+.hero__hello {
+  margin: var(--space-5) 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hero__name {
+  margin: 0.3rem 0 var(--space-3);
+  font-size: clamp(2.8rem, 1.4rem + 5.4vw, 5.8rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.hero__role {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+}
+.hero__role::before {
+  content: "";
+  flex: none;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.hero__spec {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.hero__statement {
+  max-width: 32rem;
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.hero__socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: var(--space-5);
+}
+.hero__socials-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Photo stage (right side, standing on the marquee) ---------- */
+.hero__visual {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  right: clamp(0px, calc((100% - var(--container)) / 2 - 3rem), 20rem);
+  width: min(54%, 46rem);
+  pointer-events: none;
+}
+.hero-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-model {
+  position: absolute;
+  z-index: 2;
+  right: 4%;
+  bottom: 0;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(
+    0 24px 30px color-mix(in srgb, var(--text) 22%, transparent)
+  );
+  -webkit-mask-image: linear-gradient(to top, transparent 0, #000 9%);
+  mask-image: linear-gradient(to top, transparent 0, #000 9%);
+}
+.hero-model--empty {
+  display: grid;
+  place-items: center;
+  width: 62%;
+  height: 78%;
+  border-radius: 40% 40% 0 0;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+}
+
+/* ---------- Style 1: wind / air streaks ---------- */
+.hero-glow {
+  position: absolute;
+  z-index: 0;
+  inset: 8% -6% 0 6%;
+  background: radial-gradient(
+    62% 72% at 58% 72%,
+    color-mix(in srgb, var(--accent) 24%, transparent),
+    transparent 72%
+  );
+  filter: blur(6px);
+}
+.hero-wind {
+  position: absolute;
+  z-index: 1;
+  top: -4%;
+  left: -34%;
+  width: 150%;
+  height: 106%;
+  color: var(--accent);
+  overflow: visible;
+  pointer-events: none;
+}
+.hero-wind path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+}
+.wind-base {
+  opacity: 0.16;
+}
+.wind-flow {
+  opacity: 0.6;
+  stroke-dasharray: 170 830;
+  stroke-dashoffset: 1000;
+  animation: wind-flow var(--dur, 10s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.hero-air {
+  position: absolute;
+  z-index: 1;
+  left: -6%;
+  top: var(--t, 50%);
+  width: var(--s, 6px);
+  height: var(--s, 6px);
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+  animation: air-drift var(--d, 9s) linear infinite;
+  animation-delay: var(--x, 0s);
+}
+.hero-air--1 {
+  --t: 18%;
+  --d: 9s;
+  --s: 6px;
+  --x: 0s;
+}
+.hero-air--2 {
+  --t: 30%;
+  --d: 12s;
+  --s: 4px;
+  --x: -4s;
+}
+.hero-air--3 {
+  --t: 44%;
+  --d: 10s;
+  --s: 7px;
+  --x: -2s;
+}
+.hero-air--4 {
+  --t: 56%;
+  --d: 13s;
+  --s: 4px;
+  --x: -7s;
+}
+.hero-air--5 {
+  --t: 66%;
+  --d: 9s;
+  --s: 5px;
+  --x: -5s;
+}
+.hero-air--6 {
+  --t: 76%;
+  --d: 11s;
+  --s: 3px;
+  --x: -1s;
+}
+.hero-air--7 {
+  --t: 86%;
+  --d: 14s;
+  --s: 6px;
+  --x: -9s;
+}
+
+/* ---------- Style 2: blob + ring ---------- */
+.hero-blob {
+  position: absolute;
+  z-index: 0;
+  border-radius: 42% 58% 63% 37% / 41% 45% 55% 59%;
+  animation: blob-morph 14s ease-in-out infinite;
+}
+.hero-blob--main {
+  inset: 12% 0 0 6%;
+  background: linear-gradient(
+    160deg,
+    var(--accent-soft),
+    color-mix(in srgb, var(--accent) 24%, transparent) 85%
+  );
+}
+.hero-blob--small {
+  top: 16%;
+  left: 0;
+  width: 26%;
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--accent-2) 18%, transparent);
+  animation-duration: 18s;
+  animation-direction: reverse;
+}
+.hero-ring {
+  position: absolute;
+  z-index: 0;
+  top: 6%;
+  left: 8%;
+  width: 84%;
+  aspect-ratio: 1;
+  border: 1.5px dashed var(--accent-line);
+  border-radius: 50%;
+  animation: ring-spin 70s linear infinite;
+}
+
+/* ---------- Technology marquee (scrolls left forever) ---------- */
+.tech-marquee {
+  position: relative;
+  z-index: 4;
+  border-block: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.tech-marquee__viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 7%,
+    #000 93%,
+    transparent
+  );
+}
+.tech-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: tech-scroll 48s linear infinite;
+}
+.tech-marquee:hover .tech-marquee__track,
+.tech-marquee:focus-within .tech-marquee__track {
+  animation-play-state: paused;
+}
+.tech-marquee__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.tech-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 1rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.tech-item::after {
+  content: "✦";
+  margin-inline: 1.6rem;
+  color: var(--accent-line);
+}
+.tech-item .skill-icon {
+  --icon-size: 1.45rem;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes tech-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes wind-flow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes air-drift {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(28rem, -2.2rem);
+    opacity: 0;
+  }
+}
+@keyframes blob-morph {
+  0%,
+  100% {
+    border-radius: 42% 58% 63% 37% / 41% 45% 55% 59%;
+    transform: rotate(0deg);
+  }
+  50% {
+    border-radius: 58% 42% 40% 60% / 55% 38% 62% 45%;
+    transform: rotate(4deg);
+  }
+}
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Tablet / phone: photo goes above the text ---------- */
+@media (max-width: 991.98px) {
+  .hero {
+    min-height: auto;
+  }
+  .hero__main {
+    display: block;
+    min-height: 0;
+  }
+  .hero__visual {
+    position: relative;
+    right: auto;
+    width: 100%;
+    height: min(50svh, 25rem);
+  }
+  .hero-model {
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .hero__copy {
+    padding-block: var(--space-4) var(--space-6);
+  }
+  .hero-wind {
+    left: -10%;
+    width: 120%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero__visual {
+    height: min(44svh, 21rem);
+  }
+  .hero__hello {
+    margin-top: var(--space-4);
+  }
+  .hero__role {
+    font-size: 1.25rem;
+  }
+  .tech-item::after {
+    margin-inline: 1.1rem;
+  }
+}
+
+/* ---------- Reduced motion: still lines, no scrolling (swipe the strip instead) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .wind-flow,
+  .hero-air {
+    animation: none;
+    opacity: 0;
+  }
+  .tech-marquee__track {
+    animation: none;
+    transform: none;
+  }
+  .tech-marquee__viewport {
+    overflow-x: auto;
+  }
+}

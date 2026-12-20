@@ -1,0 +1,96 @@
+/* =====================================================================
+   assets/css/section-brand.css: header logo + script text, and the shared skill icons
+   Loaded automatically on public pages (section-*.css).
+   ===================================================================== */
+
+:root {
+  --font-script: "Pacifico", "Brush Script MT", "Segoe Script", cursive;
+}
+
+/* ---------- Header brand ---------- */
+.brand {
+  gap: 0.7rem;
+}
+.brand__logo {
+  display: block;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #0b0b14;
+  border: 2px solid var(--border);
+  box-shadow: 0 8px 20px -10px var(--glow);
+  transition: transform var(--dur) var(--ease);
+}
+.brand:hover .brand__logo {
+  transform: rotate(-8deg) scale(1.07);
+}
+.brand__script {
+  padding-block: 0.15rem;
+  font-family: var(--font-script);
+  font-size: 1.75rem;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  text-shadow: 0 2px 0 var(--accent-soft);
+  white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+  .brand__logo {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+  .brand__script {
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- Skill icons (same size everywhere; change --icon-size to resize) ---------- */
+.skill-icon {
+  --icon-size: 1.5rem;
+  flex: none;
+  line-height: 1;
+}
+i.skill-icon {
+  font-size: var(--icon-size);
+  color: var(--accent);
+}
+.skill-icon--img {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  max-width: 100%;
+  object-fit: contain;
+}
+.skill-icon--letter {
+  display: inline-grid;
+  place-items: center;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: 0.4em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: calc(var(--icon-size) * 0.6);
+  font-weight: 800;
+}
+
+/* ---------- Fluffy logo text (Batch 30): same font and look as the admin ---------- */
+:root {
+  --font-script: "Chewy", "Baloo 2", "Comic Sans MS", cursive;
+}
+.brand__script {
+  font-size: 1.9rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  text-shadow:
+    0 2px 0 color-mix(in srgb, var(--accent) 35%, #000),
+    0 6px 14px var(--glow);
+}
+@media (max-width: 575.98px) {
+  .brand__script {
+    font-size: 1.6rem;
+  }
+}

@@ -1,0 +1,44 @@
+/* =====================================================================
+   assets/css/admin-archive.css: recycle bin (Batch 18)
+   Loaded automatically on admin pages (admin-*.css).
+   ===================================================================== */
+
+.bin-panel {
+  margin-bottom: var(--space-5);
+}
+.bin-panel__help {
+  margin: -0.5rem 0 var(--space-4);
+}
+.bin-panel__warn {
+  margin: var(--space-4) 0 0;
+}
+.bin-panel form {
+  margin-top: var(--space-4);
+}
+
+.chip--warn {
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface));
+  color: var(--text);
+}
+
+.bin-title {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.bin-check {
+  width: 2.5rem;
+}
+.bin-check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--accent);
+}
+
+@media (max-width: 767.98px) {
+  .bin-check {
+    width: 100%;
+  }
+  .adm-table td[data-label="Item"] {
+    text-align: right;
+  }
+}

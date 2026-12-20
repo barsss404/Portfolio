@@ -1,0 +1,130 @@
+/* =====================================================================
+   assets/css/responsive.css: tablet and mobile adjustments (loaded after style.css)
+   ===================================================================== */
+
+@media (max-width: 1199.98px) {
+  :root {
+    --bento-gap: 1rem;
+  }
+}
+
+/* Tablet: bento becomes a 6-column grid */
+@media (max-width: 991.98px) {
+  .bento {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .bento > *,
+  .bento > .span-3,
+  .bento > .span-4,
+  .bento > .span-5 {
+    grid-column: span 3;
+  }
+  .bento > .span-6,
+  .bento > .span-7,
+  .bento > .span-8,
+  .bento > .span-12 {
+    grid-column: span 6;
+  }
+  .bento > .row-2 {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --gutter: 1.25rem;
+    --header-h: 64px;
+  }
+  .btn-pf {
+    padding: 0.8rem 1.35rem;
+  }
+  .section-head {
+    margin-bottom: var(--space-6);
+  }
+  .hide-sm {
+    display: none !important;
+  }
+}
+
+/* Phone: single column */
+@media (max-width: 575.98px) {
+  .bento {
+    grid-template-columns: 1fr;
+  }
+  .bento > *,
+  .bento > .span-3,
+  .bento > .span-4,
+  .bento > .span-5,
+  .bento > .span-6,
+  .bento > .span-7,
+  .bento > .span-8,
+  .bento > .span-12 {
+    grid-column: 1 / -1;
+  }
+  .btn-stack-sm {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .btn-stack-sm .btn-pf {
+    width: 100%;
+  }
+  .stat-row {
+    gap: var(--space-5) var(--space-6);
+  }
+}
+
+/* =====================================================================
+   Long-text safety: a long address, name or file name must wrap, never push outside its card.
+   ===================================================================== */
+.chip {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.chip > i {
+  flex: none;
+}
+.card-pf,
+.tl-card,
+.ach__body,
+.project-card__body,
+.rev-card {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.tl-card h3,
+.tl-org,
+.tl-summary,
+.tl-list li,
+.ach__body h3,
+.ach__meta dd,
+.edu-card h3,
+.edu-card__program,
+.project-card__title,
+.facts__value,
+.contact-list__label + a,
+.contact-list span {
+  overflow-wrap: anywhere;
+}
+
+/* Admin tables and lists */
+.adm-table td,
+.adm-table th {
+  overflow-wrap: anywhere;
+}
+.adm-table td.adm-nowrap {
+  overflow-wrap: normal;
+}
+.adm-feed__body,
+.msg-body,
+.inbox-row__subject,
+.inbox-row__snippet {
+  overflow-wrap: anywhere;
+}
+.inbox-row__snippet {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}

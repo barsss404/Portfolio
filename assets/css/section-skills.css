@@ -1,0 +1,204 @@
+/* =====================================================================
+   assets/css/section-skills.css: Skills section (filter pills + tile grid)
+   Loaded automatically on public pages (section-*.css).
+   ===================================================================== */
+
+.skills-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+  margin-bottom: var(--space-5);
+}
+.skills-top .section-head {
+  flex: 1 1 24rem;
+  margin-bottom: 0;
+}
+.skills-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+}
+.skills-count strong {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 2rem + 2.5vw, 4rem);
+  line-height: 1;
+  color: var(--accent);
+}
+.skills-count span {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Category filter: wraps on desktop, swipes sideways on phones ---------- */
+.skills-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: var(--space-5);
+}
+
+/* ---------- Tile grid ---------- */
+.skills-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 1.25rem 0.8rem 1rem;
+  overflow: hidden;
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+.skill-tile[hidden] {
+  display: none;
+}
+.skill-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+.skill-tile:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-md);
+}
+.skill-tile:hover::before {
+  transform: scaleX(1);
+}
+
+.skill-tile__icon {
+  --icon-size: 2.2rem;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  margin-bottom: 0.2rem;
+  border-radius: 1rem;
+  background: var(--accent-soft);
+  transition: transform var(--dur) var(--ease);
+}
+.skill-tile:hover .skill-tile__icon {
+  transform: scale(1.1) rotate(-4deg);
+}
+
+/* Uploaded icons: the same fixed box for every picture, never stretched */
+img.skill-icon--img {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.skill-tile__name {
+  max-width: 100%;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.skill-tile__cat {
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.skill-tile__note {
+  max-width: 100%;
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  overflow-wrap: anywhere;
+}
+.skill-tile__meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.skill-tile.is-entering {
+  animation: tile-in 0.45s var(--ease) both;
+  animation-delay: calc(var(--n, 0) * 35ms);
+}
+@keyframes tile-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.skills-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-5);
+}
+
+/* Skill icons inside small chips (project cards and project pages) */
+.chip .skill-icon {
+  --icon-size: 1rem;
+}
+
+@media (max-width: 575.98px) {
+  .skills-filters {
+    flex-wrap: nowrap;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.2rem var(--gutter) 0.6rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .skills-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .skills-filters .filter-chip {
+    flex: none;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+  .skills-board {
+    gap: 0.7rem;
+  }
+  .skill-tile {
+    padding: 1rem 0.5rem 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-tile.is-entering {
+    animation: none;
+  }
+}

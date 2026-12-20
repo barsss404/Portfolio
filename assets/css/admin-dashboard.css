@@ -1,0 +1,307 @@
+/* =====================================================================
+   assets/css/admin-dashboard.css: dashboard design, sidebar logo, scroll areas (Batch 30)
+   Loaded automatically on admin pages (admin-*.css).
+   ===================================================================== */
+
+:root {
+  --font-script: "Chewy", "Baloo 2", "Comic Sans MS", cursive;
+}
+
+/* ---------- Sidebar brand: real logo + the same fluffy text as the website ---------- */
+.adm-brand__logo {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #0b0b14;
+  border: 2px solid var(--border);
+  box-shadow: 0 8px 20px -10px var(--glow);
+}
+.adm-brand__text .adm-brand__script {
+  overflow: visible;
+  font-family: var(--font-script);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+  text-shadow:
+    0 2px 0 color-mix(in srgb, var(--accent) 35%, #000),
+    0 5px 10px var(--glow);
+}
+
+/* ---------- Scroll areas: lists and tables never stretch the page forever ---------- */
+.scroll-area,
+.adm-table-wrap,
+.inbox-list {
+  max-height: min(70svh, 44rem);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-line) transparent;
+}
+.scroll-area::-webkit-scrollbar,
+.adm-table-wrap::-webkit-scrollbar,
+.inbox-list::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.scroll-area::-webkit-scrollbar-thumb,
+.adm-table-wrap::-webkit-scrollbar-thumb,
+.inbox-list::-webkit-scrollbar-thumb {
+  background: var(--accent-line);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: content-box;
+}
+.scroll-area::-webkit-scrollbar-thumb:hover,
+.adm-table-wrap::-webkit-scrollbar-thumb:hover,
+.inbox-list::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  background-clip: content-box;
+}
+.adm-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--border);
+}
+.scroll-area--short {
+  max-height: 22rem;
+}
+
+/* ---------- Selectable feed rows (notifications) ---------- */
+.adm-feed.adm-feed--select li {
+  grid-template-columns: auto 2.2rem minmax(0, 1fr) auto;
+}
+.nf-actions {
+  flex-wrap: nowrap;
+}
+
+/* ---------- Dashboard banner ---------- */
+.dash-hero {
+  --rise: 24rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 16rem);
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: var(--bento-gap);
+  padding: clamp(1.25rem, 1rem + 2vw, 2.25rem)
+    clamp(1.25rem, 1rem + 2vw, 2.25rem) 0;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(60% 130% at 100% 0%, var(--accent-soft), transparent 70%),
+    var(--surface);
+}
+.dash-hero > .bubbles {
+  z-index: -1;
+}
+.dash-hero__copy {
+  min-width: 0;
+  padding-bottom: clamp(1.25rem, 1rem + 2vw, 2.25rem);
+}
+.dash-hero h1 {
+  margin: 0.2rem 0 var(--space-3);
+  font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.6rem);
+  overflow-wrap: anywhere;
+}
+.dash-hero__ok {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 var(--space-4);
+  color: var(--muted);
+}
+.dash-hero__ok i {
+  color: var(--ok);
+}
+.dash-hero__label {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+}
+.dash-attn {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.dash-attn a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.dash-attn a:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.dash-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.dash-hero__img {
+  align-self: end;
+  justify-self: end;
+  width: auto;
+  height: auto;
+  max-height: 17rem;
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(
+    0 14px 18px color-mix(in srgb, var(--text) 22%, transparent)
+  );
+}
+
+/* ---------- Stat tiles ---------- */
+.dash-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+  gap: var(--bento-gap);
+  margin-bottom: var(--bento-gap);
+}
+.dstat {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.dstat--link:hover {
+  color: var(--text);
+  transform: translateY(-3px);
+  border-color: var(--accent-line);
+  box-shadow: var(--shadow-md);
+}
+.dstat__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 0.85rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+.dstat__text {
+  display: grid;
+  min-width: 0;
+}
+.dstat__num {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+.dstat__label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.dstat.is-hot {
+  border-color: var(--accent);
+}
+.dstat.is-hot .dstat__icon {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.dstat.is-hot::after {
+  content: "";
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--danger);
+  animation: dash-ping 2s ease-out infinite;
+}
+@keyframes dash-ping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 55%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+/* ---------- Panels ---------- */
+.dash-chart {
+  height: 14rem;
+}
+.dash-panel-link {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.dash-progress {
+  height: 0.5rem;
+  margin-bottom: var(--space-4);
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+.dash-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+@media (max-width: 767.98px) {
+  .dash-hero {
+    grid-template-columns: 1fr;
+  }
+  .dash-hero__img {
+    display: none;
+  }
+  .dash-hero__copy {
+    padding-bottom: 1.25rem;
+  }
+  .adm-feed.adm-feed--select li {
+    grid-template-columns: auto 2.2rem minmax(0, 1fr);
+  }
+  .adm-feed.adm-feed--select .nf-actions {
+    grid-column: 3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dstat.is-hot::after {
+    animation: none;
+  }
+}
+
+.dash-panel-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.act-purge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: var(--space-5);
+}
+.act-purge-row form {
+  margin: 0;
+}
